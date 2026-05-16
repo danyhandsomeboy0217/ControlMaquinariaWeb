@@ -1,0 +1,83 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@model List<WebApplication2.Models.Maquina>
+
+<div style="padding:30px; font-family:Arial;">
+
+    <h1>Lista de Maquinaria</h1>
+
+    @if (Context.Session.GetString("Usuario") != null)
+    {
+        <a href="/Maquinas/Crear"
+           style="padding:10px 20px;
+                  background:green;
+                  color:white;
+                  text-decoration:none;
+                  border-radius:5px;">
+
+            Agregar nueva máquina
+
+        </a>
+
+        <br /><br />
+    }
+
+    <table border="1"
+           cellpadding="10"
+           style="border-collapse:collapse;
+                  width:100%;">
+
+        <tr style="background:#f2f2f2;">
+
+            <th>Asset ID</th>
+
+            <th>Asset Description</th>
+
+            <th>Sublocation</th>
+
+            <th>Acciones</th>
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.AssetID</td>
+
+                <td>@item.AssetDescription</td>
+
+                <td>@item.Sublocation</td>
+
+                <td>
+
+                    <a href="/Maquinas/Detalles/@item.Id">
+                        Ver
+                    </a>
+
+                    @if (Context.Session.GetString("Usuario") != null)
+                    {
+                        <span> | </span>
+
+                        <a href="/Maquinas/Editar/@item.Id">
+                            Editar
+                        </a>
+
+                        <span> | </span>
+
+                        <a href="/Maquinas/Eliminar/@item.Id"
+                           onclick="return confirm('¿Deseas eliminar esta máquina?');">
+
+                            Eliminar
+
+                        </a>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+    </table>
+
+</div>

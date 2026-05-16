@@ -1,0 +1,23 @@
+﻿<h2>Login</h2>
+
+<form method="post" action="/Login/Entrar">
+
+    <label>Usuario</label>
+    <input type="text" name="usuario" />
+
+    <br /><br />
+
+    <label>Password</label>
+    <input type="password" name="password" />
+
+    <br /><br />
+
+    <button type="submit">
+        Entrar
+    </button>
+
+</form>
+
+<p style="color:red;">
+    @ViewBag.Error
+</p>

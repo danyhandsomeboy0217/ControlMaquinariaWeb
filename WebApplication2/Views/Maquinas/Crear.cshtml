@@ -1,0 +1,135 @@
+﻿@model WebApplication2.Models.Maquina
+
+<h2>Agregar Máquina</h2>
+
+<form method="post">
+
+    <label>Asset ID</label>
+    <input type="text" name="AssetID" required />
+
+    <br /><br />
+
+    <label>Asset Description</label>
+    <input type="text" name="AssetDescription" required />
+
+    <br /><br />
+
+    <label>Sublocation</label>
+    <input type="text" name="Sublocation" required />
+
+    <br /><br />
+
+    <label>Tipo de lubricante</label>
+    <input type="text" name="TipoLubricante" required />
+
+    <br /><br />
+
+    <label>Puntos de lubricación</label>
+    <input type="text" name="PuntosLubricacion" required />
+
+    <br /><br />
+
+    <label>Frecuencia de lubricación</label>
+    <input type="text" name="FrecuenciaLubricacion" required />
+
+    <br /><br />
+
+    <label>Imagen de lubricación general</label>
+
+    <input type="text"
+           name="ImagenLubricacion"
+           placeholder="/lubricacion/imagen.jpg"
+           required />
+
+    <br /><br />
+
+    <hr />
+
+    <h3>Puntos específicos de lubricación</h3>
+
+    <!-- PUNTO 1 -->
+
+    <label>Punto 1</label>
+
+    <input type="text"
+           name="Punto1"
+           placeholder="Ejemplo: Corona de giro" />
+
+    <br /><br />
+
+    <label>Imagen 1</label>
+
+    <input type="text"
+           name="Imagen1"
+           placeholder="/lubricacion/corona.jpg" />
+
+    <br /><br />
+
+    <label>Instrucción 1</label>
+
+    <textarea name="Instruccion1"
+              rows="4"
+              cols="50"
+              placeholder="Ejemplo: Aplicar grasa EP2 hasta observar purga visible."></textarea>
+
+    <br /><br />
+
+    <!-- PUNTO 2 -->
+
+    <label>Punto 2</label>
+
+    <input type="text"
+           name="Punto2"
+           placeholder="Ejemplo: Pasadores brazo" />
+
+    <br /><br />
+
+    <label>Imagen 2</label>
+
+    <input type="text"
+           name="Imagen2"
+           placeholder="/lubricacion/pasadores.jpg" />
+
+    <br /><br />
+
+    <label>Instrucción 2</label>
+
+    <textarea name="Instruccion2"
+              rows="4"
+              cols="50"
+              placeholder="Ejemplo: Lubricar cada 250 horas."></textarea>
+
+    <br /><br />
+
+    <!-- PUNTO 3 -->
+
+    <label>Punto 3</label>
+
+    <input type="text"
+           name="Punto3"
+           placeholder="Ejemplo: Rodamiento" />
+
+    <br /><br />
+
+    <label>Imagen 3</label>
+
+    <input type="text"
+           name="Imagen3"
+           placeholder="/lubricacion/rodamiento.jpg" />
+
+    <br /><br />
+
+    <label>Instrucción 3</label>
+
+    <textarea name="Instruccion3"
+              rows="4"
+              cols="50"
+              placeholder="Ejemplo: No exceder presión de grasa."></textarea>
+
+    <br /><br />
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>

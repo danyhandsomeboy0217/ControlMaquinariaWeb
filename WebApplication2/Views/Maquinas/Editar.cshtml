@@ -1,0 +1,206 @@
+﻿@model WebApplication2.Models.Maquina
+
+<div style="padding:30px; font-family:Arial;">
+
+    <h1>Editar Máquina</h1>
+
+    <hr />
+
+    <form method="post">
+
+        <input type="hidden"
+               name="Id"
+               value="@Model.Id" />
+
+        <input type="hidden"
+               name="CodigoQR"
+               value="@Model.CodigoQR" />
+
+        <label>Asset ID</label>
+        <br />
+
+        <input type="text"
+               name="AssetID"
+               value="@Model.AssetID"
+               required />
+
+        <br /><br />
+
+        <label>Asset Description</label>
+        <br />
+
+        <input type="text"
+               name="AssetDescription"
+               value="@Model.AssetDescription"
+               required />
+
+        <br /><br />
+
+        <label>Sublocation</label>
+        <br />
+
+        <input type="text"
+               name="Sublocation"
+               value="@Model.Sublocation"
+               required />
+
+        <br /><br />
+
+        <label>Tipo de lubricante</label>
+        <br />
+
+        <input type="text"
+               name="TipoLubricante"
+               value="@Model.TipoLubricante"
+               required />
+
+        <br /><br />
+
+        <label>Puntos de lubricación</label>
+        <br />
+
+        <input type="text"
+               name="PuntosLubricacion"
+               value="@Model.PuntosLubricacion"
+               required />
+
+        <br /><br />
+
+        <label>Frecuencia de lubricación</label>
+        <br />
+
+        <input type="text"
+               name="FrecuenciaLubricacion"
+               value="@Model.FrecuenciaLubricacion"
+               required />
+
+        <br /><br />
+
+        <label>Imagen general</label>
+        <br />
+
+        <input type="text"
+               name="ImagenLubricacion"
+               value="@Model.ImagenLubricacion" />
+
+        <br /><br />
+
+        <hr />
+
+        <h2>Punto 1</h2>
+
+        <label>Nombre</label>
+        <br />
+
+        <input type="text"
+               name="Punto1"
+               value="@Model.Punto1" />
+
+        <br /><br />
+
+        <label>Imagen</label>
+        <br />
+
+        <input type="text"
+               name="Imagen1"
+               value="@Model.Imagen1" />
+
+        <br /><br />
+
+        <label>Instrucción</label>
+        <br />
+
+        <textarea name="Instruccion1"
+                  rows="4"
+                  cols="60">@Model.Instruccion1</textarea>
+
+        <br /><br />
+
+        <hr />
+
+        <h2>Punto 2</h2>
+
+        <label>Nombre</label>
+        <br />
+
+        <input type="text"
+               name="Punto2"
+               value="@Model.Punto2" />
+
+        <br /><br />
+
+        <label>Imagen</label>
+        <br />
+
+        <input type="text"
+               name="Imagen2"
+               value="@Model.Imagen2" />
+
+        <br /><br />
+
+        <label>Instrucción</label>
+        <br />
+
+        <textarea name="Instruccion2"
+                  rows="4"
+                  cols="60">@Model.Instruccion2</textarea>
+
+        <br /><br />
+
+        <hr />
+
+        <h2>Punto 3</h2>
+
+        <label>Nombre</label>
+        <br />
+
+        <input type="text"
+               name="Punto3"
+               value="@Model.Punto3" />
+
+        <br /><br />
+
+        <label>Imagen</label>
+        <br />
+
+        <input type="text"
+               name="Imagen3"
+               value="@Model.Imagen3" />
+
+        <br /><br />
+
+        <label>Instrucción</label>
+        <br />
+
+        <textarea name="Instruccion3"
+                  rows="4"
+                  cols="60">@Model.Instruccion3</textarea>
+
+        <br /><br />
+
+        <button type="submit"
+                style="padding:10px 20px;
+                       background:orange;
+                       color:white;
+                       border:none;
+                       border-radius:5px;">
+
+            Guardar cambios
+
+        </button>
+
+        <a href="/Maquinas"
+           style="padding:10px 20px;
+                  background:black;
+                  color:white;
+                  text-decoration:none;
+                  border-radius:5px;
+                  margin-left:10px;">
+
+            Volver
+
+        </a>
+
+    </form>
+
+</div>

@@ -1,0 +1,234 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@model WebApplication2.Models.Maquina
+
+<div style="padding:30px; font-family:Arial;">
+
+    <h1>@Model.AssetDescription</h1>
+
+    <hr />
+
+    <div style="display:flex; gap:40px;">
+
+        <!-- INFORMACIÓN -->
+        <div style="width:40%;">
+
+            <h2>Información Técnica</h2>
+
+            <p><b>Asset ID:</b> @Model.AssetID</p>
+
+            <p><b>Asset Description:</b> @Model.AssetDescription</p>
+
+            <p><b>Sublocation:</b> @Model.Sublocation</p>
+
+            <p><b>Tipo de lubricante:</b> @Model.TipoLubricante</p>
+
+            <p><b>Puntos de lubricación:</b> @Model.PuntosLubricacion</p>
+
+            <p><b>Frecuencia:</b> @Model.FrecuenciaLubricacion</p>
+
+            <br />
+
+            <h2>Código QR</h2>
+
+            <img src="@Model.CodigoQR"
+                 width="220"
+                 style="border:1px solid #ccc;
+                        padding:10px;
+                        border-radius:10px;" />
+
+        </div>
+
+        <!-- IMAGEN GENERAL -->
+        <div style="width:60%;">
+
+            <h2>Imagen General</h2>
+
+            <img src="@Model.ImagenLubricacion"
+                 width="100%"
+                 style="border-radius:10px;
+                        border:1px solid gray;" />
+
+        </div>
+
+    </div>
+
+    <br /><br />
+
+    <hr />
+
+    <h2>Puntos específicos de lubricación</h2>
+
+    <br />
+
+    <!-- PUNTO 1 -->
+
+    @if (!string.IsNullOrEmpty(Model.Punto1))
+    {
+        <div style="margin-bottom:40px;">
+
+            <h3>@Model.Punto1</h3>
+
+            <img src="@Model.Imagen1"
+                 width="400"
+                 style="border-radius:10px;
+                        border:1px solid gray;" />
+
+            <p>
+                <b>Instrucción:</b>
+                @Model.Instruccion1
+            </p>
+
+        </div>
+    }
+
+    <!-- PUNTO 2 -->
+
+    @if (!string.IsNullOrEmpty(Model.Punto2))
+    {
+        <div style="margin-bottom:40px;">
+
+            <h3>@Model.Punto2</h3>
+
+            <img src="@Model.Imagen2"
+                 width="400"
+                 style="border-radius:10px;
+                        border:1px solid gray;" />
+
+            <p>
+                <b>Instrucción:</b>
+                @Model.Instruccion2
+            </p>
+
+        </div>
+    }
+
+    <!-- PUNTO 3 -->
+
+    @if (!string.IsNullOrEmpty(Model.Punto3))
+    {
+        <div style="margin-bottom:40px;">
+
+            <h3>@Model.Punto3</h3>
+
+            <img src="@Model.Imagen3"
+                 width="400"
+                 style="border-radius:10px;
+                        border:1px solid gray;" />
+
+            <p>
+                <b>Instrucción:</b>
+                @Model.Instruccion3
+            </p>
+
+        </div>
+    }
+
+    <hr />
+
+    <!-- HISTORIAL -->
+
+    <h2>Historial de mantenimiento</h2>
+
+    @{
+        var mantenimientos =
+        ViewBag.Mantenimientos as List<WebApplication2.Models.Mantenimiento>;
+    }
+
+    @if (mantenimientos != null && mantenimientos.Any())
+    {
+        foreach (var m in mantenimientos)
+        {
+            <div style="border:1px solid #ccc;
+                        padding:15px;
+                        margin-bottom:15px;
+                        border-radius:10px;
+                        background:#f9f9f9;">
+
+                <p>
+                    <b>Fecha:</b>
+                    @m.Fecha.ToString("dd/MM/yyyy HH:mm")
+                </p>
+
+                <p>
+                    <b>Técnico:</b>
+                    @m.Tecnico
+                </p>
+
+                <p>
+                    <b>Observación:</b>
+                    @m.Observacion
+                </p>
+
+            </div>
+        }
+    }
+    else
+    {
+        <p>No hay mantenimientos registrados.</p>
+    }
+
+    <!-- FORMULARIO PRIVADO -->
+
+    @if (Context.Session.GetString("Usuario") != null)
+    {
+        <hr />
+
+        <h2>Registrar mantenimiento</h2>
+
+        <form method="post"
+              action="/Maquinas/AgregarMantenimiento">
+
+            <input type="hidden"
+                   name="maquinaId"
+                   value="@Model.Id" />
+
+            <label>Técnico</label>
+
+            <br />
+
+            <input type="text"
+                   name="tecnico"
+                   required />
+
+            <br /><br />
+
+            <label>Observación</label>
+
+            <br />
+
+            <textarea name="observacion"
+                      rows="4"
+                      cols="60"
+                      required></textarea>
+
+            <br /><br />
+
+            <button type="submit"
+                    style="padding:10px 20px;
+                           background:green;
+                           color:white;
+                           border:none;
+                           border-radius:5px;">
+
+                Guardar mantenimiento
+
+            </button>
+
+        </form>
+    }
+
+    <br /><br />
+
+    <a href="/Maquinas"
+       style="padding:10px 20px;
+              background:black;
+              color:white;
+              text-decoration:none;
+              border-radius:5px;">
+
+        Volver
+
+    </a>
+
+</div>
